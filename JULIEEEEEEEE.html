@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>For Julie ❤️</title>
+<style>
+  :root{ --bg1:#0f1021; --bg2:#1b1e44; --accent:#ff4d6d; --soft:#ffd6e0; }
+  @keyframes hue { from{filter:hue-rotate(0)} to{filter:hue-rotate(360deg)} }
+  @keyframes float { 0%{transform:translateY(0)} 50%{transform:translateY(-10px)} 100%{transform:translateY(0)} }
+  @keyframes fall { 0%{ transform:translateY(-10vh) scale(.8) rotate(0); opacity:0 } 15%{opacity:1} 100%{ transform:translateY(110vh) scale(1) rotate(360deg); opacity:.9 } }
+
+  html,body{height:100%;margin:0}
+  body{ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        color:#f8f9fa; background: radial-gradient(1200px 800px at 10% 10%, var(--bg2), var(--bg1)) fixed; overflow-x:hidden; }
+  .gradient{ position:fixed; inset:-20vmax; z-index:-1; background: conic-gradient(from 0deg at 50% 50%, #2b2d62, #1b1e44, #0f1021, #2b2d62); filter: blur(100px) opacity(.35); animation:hue 18s linear infinite; }
+  .hearts{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:-1; }
+  .hearts span{ position:absolute; top:-10vh; font-size:clamp(14px, 2.8vw, 22px); animation: fall linear forwards; text-shadow: 0 6px 16px rgba(255,77,109,.35) }
+
+  .wrap{ min-height:100%; display:grid; place-items:center; padding:clamp(12px, 2.5vw, 24px) }
+  .card{ width:min(760px, 98vw); background: linear-gradient(180deg, #15163acc, #0f1021cc);
+         border:1px solid #272a66; border-radius:24px; box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 1px 0 #3b3f9c33;
+         padding:clamp(14px,3vw,24px); backdrop-filter: blur(8px); overflow:hidden }
+  .heading{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:8px }
+  .heart{ width:54px; height:54px; display:grid; place-items:center; border-radius:16px;
+          background: radial-gradient(circle at 30% 30%, var(--soft), var(--accent)); box-shadow:0 10px 30px rgba(255,77,109,.35); animation: float 3s ease-in-out infinite }
+  .title{ font-size:clamp(22px,3.6vw,34px); margin:0; font-weight:800 }
+  .subtitle{ margin:2px 0 0; opacity:.85; font-size:clamp(13px,2.5vw,15px) }
+  .type{ margin:12px 0; min-height:2.2em; font-size:clamp(16px,3vw,20px); line-height:1.45 }
+  .type b{ color:var(--soft) }
+  .btns{ display:flex; flex-wrap:wrap; gap:10px; margin:2px 0 14px }
+  button, a.btn{ appearance:none; border:0; cursor:pointer; padding:10px 14px; border-radius:12px; font-weight:700;
+                 background:linear-gradient(180deg,#ff6b8a,#ff4d6d); color:#180814; box-shadow:0 8px 20px rgba(255,77,109,.35); transition: transform .15s ease; text-decoration:none; display:inline-flex; align-items:center; gap:8px }
+  button:hover, a.btn:hover{ transform: translateY(-1px) scale(1.02) }
+  .ghost{ background:#242653; color:#e5e7eb; box-shadow: inset 0 0 0 1px #3a3e86 }
+  .ghost.is-active{ outline:2px solid #ff6b8a; outline-offset:2px }
+  .lang{ margin-left:auto; display:flex; gap:8px }
+
+  /* Flip */
+  .flip{ position:relative; perspective:1200px; margin-top:6px; height:auto; transition: height .25s ease; overflow:hidden; contain: layout paint }
+  .panel{ position:relative; transform-style:preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); will-change: transform }
+  .panel.is-open{ transform: rotateY(180deg) }
+  .side{ backface-visibility:hidden; border-radius:18px; padding:clamp(12px, 2.5vw, 18px);
+         background:#0e1030; border:1px solid #2a2e74; box-sizing:border-box; width:100% }
+  /* front overlays; back flows and sets height */
+  .front{ position:absolute; inset:0 }
+  .back{ position:relative; transform: rotateY(180deg) }
+  .letter{ font-size:clamp(15px, 2.8vw, 17px); line-height:1.7 }
+  .sig{ margin-top:12px; opacity:.8; font-weight:700 }
+
+  .footer{ margin-top:14px; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12px; opacity:.7; flex-wrap:wrap }
+
+  @media (max-width:540px){ .card{ width:98vw; padding:16px; border-radius:20px } .btns{ flex-direction:column; align-items:stretch } button,.btn{ justify-content:center; padding:12px 14px } }
+  @media (prefers-reduced-motion: reduce){ .panel{ transition:none } .panel.is-open{ transform:none } .gradient,.heart,.hearts{ animation:none } .hearts{ display:none } }
+</style>
+</head>
+<body>
+<div class="gradient" aria-hidden="true"></div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<div class="wrap">
+  <main class="card" role="main" aria-label="Digital letter for Julie">
+    <div class="heading">
+      <div class="heart" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 21s-6.716-4.267-9.428-7.428C-.13 10.25 1.12 6.25 4.5 5.25A5.5 5.5 0 0 1 12 7.1a5.5 5.5 0 0 1 7.5-1.85c3.38 1 4.63 5 1.928 8.322C18.716 16.733 12 21 12 21z"/></svg>
+      </div>
+      <div>
+        <h1 class="title">For Julie</h1>
+        <p class="subtitle" id="subtitle">A birthday letter from my heart, for the love of my life.</p>
+      </div>
+      <div class="lang" aria-label="Language">
+        <button class="ghost" id="esBtn" aria-pressed="false">ES</button>
+        <button class="ghost is-active" id="enBtn" aria-pressed="true">EN</button>
+        <button class="ghost" id="filBtn" aria-pressed="false">FIL</button>
+      </div>
+    </div>
+
+    <div id="type" class="type" aria-live="polite"></div>
+
+    <div class="btns">
+      <button id="open" aria-controls="panel" aria-expanded="false">Open letter</button>
+      <a class="btn ghost" id="save" download="Letter_for_Julie.txt" href="#">Save the letter</a>
+    </div>
+
+    <div class="flip" id="flip" style="padding-bottom: 10px;">
+      <div class="panel" id="panel">
+        <section class="side front" aria-label="Front"><p style="opacity:.85">Open when you want to remember that you are my favorite place in the world.</p></section>
+        <section class="side back" aria-label="Letter"><div class="letter" id="letter"></div></section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Made with all my love</span>
+      <span id="date"></span>
+    </footer>
+  </main>
+</div>
+
+<script>
+const lines = {
+  en: [
+    "Happy Birthday, <b>Julie</b> 🎂",
+    "You are my forever dream.",
+    "I want to marry you and live a life of love.",
+    "Every tomorrow, I want with you.",
+    "My heart belongs to you, always."
+  ],
+  es: [
+    "Feliz cumpleaños, <b>Julie</b> 🎂",
+    "Eres mi sueño eterno.",
+    "Quiero casarme contigo y vivir una vida de amor.",
+    "Cada mañana y cada mañana, contigo.",
+    "Mi corazón te pertenece por siempre."
+  ],
+  fil: [
+    "Maligayang kaarawan, <b>Julie</b> 🎂",
+    "Ikaw ang pangarap kong panghabambuhay.",
+    "Gusto kitang pakasalan at mamuhay na puno ng pag‑ibig.",
+    "Bawat bukas, gusto kong kasama ka.",
+    "Sa’yo ang puso ko, palagi."
+  ]
+};
+
+const letterBodies = {
+  en: `<p><b>Julie</b>,</p>
+       <p>Happy Birthday, my love. Today I celebrate you, the most beautiful gift life has given me. On this day I want to tell you not only how much I love you, but how much I dream of a lifetime with you.</p>
+       <p>You are the soft light of my mornings, the warmth in my days, and the tenderness that keeps my nights whole. I want to marry you, to walk by your side as husband and wife, and to spend every tomorrow making your smile the center of my world.</p>
+       <p>With you I want a home full of laughter, children’s voices, and memories that never end. I want to grow old hand in hand, unafraid of time, because eternity already lives in every heartbeat I give to you.</p>
+       <p>I promise patience, care, and devotion. My dreams, my work, my victories—everything, I want to share with you. Julie, I am certain: my future has your name, my soul carries your mark, and my heart has chosen you forever.</p>
+       <p class="sig">— Camilo</p>`,
+  es: `<p><b>Julie</b>,</p>
+       <p>Feliz cumpleaños, amor. Hoy te celebro a ti, el regalo más hermoso que la vida me ha dado. En este día quiero decirte no solo cuánto te amo, sino cuánto sueño con una vida entera contigo.</p>
+       <p>Eres la luz suave de mis mañanas, el abrigo de mis días y la ternura que sostiene mis noches. Quiero casarme contigo, caminar a tu lado como esposo y esposa, y gastar cada mañana en poner tu sonrisa al centro de mi mundo.</p>
+       <p>Contigo quiero un hogar lleno de risas, voces de niños y recuerdos que no terminen. Quiero envejecer de tu mano, sin miedo al tiempo, porque la eternidad ya vive en cada latido que te entrego.</p>
+       <p>Te prometo paciencia, cuidado y entrega. Mis sueños, mi trabajo, mis victorias—todo lo quiero compartir contigo. Julie, estoy seguro: mi futuro tiene tu nombre, mi alma lleva tu huella y mi corazón te eligió para siempre.</p>
+       <p class="sig">— Camilo</p>`,
+  fil: `<p><b>Julie</b>,</p>
+        <p>Maligayang kaarawan, mahal ko. Ngayon, ipinagdiriwang kita—ang pinakamagandang handog na ibinigay sa akin ng buhay. Gusto kong sabihin hindi lang kung gaano kita kamahal, kundi kung gaano ko pinapangarap ang buong buhay na kapiling ka.</p>
+        <p>Ikaw ang banayad na liwanag ng aking mga umaga, init ng aking mga araw, at ang lambing na bumubuo sa aking mga gabi. Gusto kitang pakasalan, maglakad sa tabi mo bilang mag‑asawa, at gugulin ang bawat bukas na ang ngiti mo ang sentro ng aking mundo.</p>
+        <p>Kasama ka, nais ko ng tahanang puno ng halakhak, boses ng mga bata, at mga alaala na hindi nauubos. Nais kong tumandang magkahawak‑kamay, walang takot sa oras, dahil nasa bawat tibok ng puso ko na ang walang hanggan para sa’yo.</p>
+        <p>Ipinapangako ko ang pasensya, pag‑alaga, at tapat na pag‑ibig. Ang aking mga pangarap, trabaho, at mga tagumpay—lahat gusto kong ibahagi sa’yo. Julie, tiyak ako: ang kinabukasan ko ay may pangalan mo, may bakas ka sa aking kaluluwa, at pinili na kita ng aking puso magpakailanman.</p>
+        <p class="sig">— Camilo</p>`
+};
+
+let lang = "en";
+const typeBox = document.getElementById("type");
+const esBtn = document.getElementById("esBtn");
+const enBtn = document.getElementById("enBtn");
+const filBtn = document.getElementById("filBtn");
+const openBtn = document.getElementById("open");
+const panel = document.getElementById("panel");
+const flip = document.getElementById("flip");
+const date = document.getElementById("date");
+const hearts = document.getElementById("hearts");
+const save = document.getElementById("save");
+const letter = document.getElementById("letter");
+const front = document.querySelector(".front");
+const back = document.querySelector(".back");
+
+function localeFor(lang){
+  if(lang==="es") return "es-ES";
+  if(lang==="fil") return "fil-PH";
+  return "en-US";
+}
+function setDate(){
+  const now = new Date();
+  const fmt = now.toLocaleString(localeFor(lang), {year:"numeric", month:"long", day:"numeric"});
+  date.textContent = fmt;
+}
+
+/* Typewriter with cancellation */
+let typingId = 0;
+function startTypewriter(texts){
+  typingId++; const id = typingId; let i=0, j=0, del=false;
+  function tick(){
+    if(id!==typingId) return;
+    const full = texts[i%texts.length];
+    j = del ? Math.max(j-1,0) : Math.min(j+1, full.length);
+    typeBox.innerHTML = full.slice(0,j) + "<span style='opacity:.4'>▌</span>";
+    if(!del && j===full.length){ del=true; return setTimeout(tick,1300); }
+    if(del && j===0){ del=false; i++; }
+    setTimeout(tick, (del?26:36) + Math.random()*80);
+  }
+  typeBox.innerHTML = "";
+  tick();
+}
+
+/* Hearts */
+function spawnHeart(){
+  const s=document.createElement("span");
+  s.textContent=Math.random()<.5?"❤":"🩷";
+  s.style.left=Math.random()*100+"vw";
+  const dur=6+Math.random()*6; s.style.animationDuration=dur+"s";
+  hearts.appendChild(s); setTimeout(()=>s.remove(), dur*1000);
+}
+let heartTimer=null;
+document.body.addEventListener("pointerdown",()=>{
+  if(heartTimer) return;
+  heartTimer=setInterval(()=>{ for(let i=0;i<2;i++) spawnHeart(); },500);
+},{once:true});
+
+/* Save letter */
+function makeTxt(){
+  const text = letter.innerText.replace(/\n{2,}/g,"\n\n");
+  const blob = new Blob([text], {type:"text/plain"});
+  save.href = URL.createObjectURL(blob);
+}
+
+/* Resize logic */
+function isOpen(){ return panel.classList.contains("is-open"); }
+function fitFlip(){
+  const hBack = back.scrollHeight;
+  if(isOpen()){
+    flip.style.height = hBack + "px";
+  }else{
+    const hFront = front.scrollHeight;
+    flip.style.height = Math.max(hFront, hBack) + "px";
+  }
+}
+window.addEventListener("load", fitFlip);
+window.addEventListener("resize", ()=> requestAnimationFrame(fitFlip));
+new ResizeObserver(()=> fitFlip()).observe(back);
+new ResizeObserver(()=> fitFlip()).observe(front);
+
+/* Language switch */
+function setLang(newLang){
+  if(lang===newLang) return;
+  lang=newLang;
+  esBtn.classList.toggle("is-active", lang==="es");
+  enBtn.classList.toggle("is-active", lang==="en");
+  filBtn.classList.toggle("is-active", lang==="fil");
+  esBtn.setAttribute("aria-pressed", String(lang==="es"));
+  enBtn.setAttribute("aria-pressed", String(lang==="en"));
+  filBtn.setAttribute("aria-pressed", String(lang==="fil"));
+  letter.innerHTML = letterBodies[lang];
+  startTypewriter(lines[lang]);
+  setDate();
+  makeTxt();
+  requestAnimationFrame(fitFlip);
+}
+esBtn.addEventListener("click", ()=> setLang("es"));
+enBtn.addEventListener("click", ()=> setLang("en"));
+filBtn.addEventListener("click", ()=> setLang("fil"));
+
+/* Flip control */
+openBtn.addEventListener("click", ()=>{
+  panel.classList.toggle("is-open");
+  openBtn.setAttribute("aria-expanded", String(isOpen()));
+  setTimeout(fitFlip, 120);
+});
+
+/* Init */
+letter.innerHTML = letterBodies[lang];
+setDate();
+startTypewriter(lines[lang]);
+makeTxt();
+fitFlip();
+</script>
+</body>
+</html>
